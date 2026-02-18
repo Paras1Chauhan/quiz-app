@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuizAI — Generate Any Quiz Instantly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo"><span class="logo-dot"></span> AI-Powered</div>
+    <h1>Generate Any <span>Quiz</span><br/>Instantly</h1>
+    <p class="subtitle">Type a topic. AI creates your quiz in seconds.</p>
+  </header>
+
+  <!-- SCREEN 1: INPUT -->
+  <div id="screen-input" class="screen active">
+    <div class="card">
+      <label>Enter a topic to quiz yourself on</label>
+      <div class="input-row">
+        <input type="text" id="topicInput" placeholder="e.g. Solar System, Python loops..." maxlength="80"/>
+        <button class="btn" id="generateBtn" onclick="generateQuiz()">Generate ⚡</button>
+      </div>
+      <div class="examples">
+        <span class="example-tag" onclick="setTopic('World War II')">World War II</span>
+        <span class="example-tag" onclick="setTopic('JavaScript basics')">JavaScript basics</span>
+        <span class="example-tag" onclick="setTopic('Human body')">Human body</span>
+        <span class="example-tag" onclick="setTopic('Space & planets')">Space & planets</span>
+        <span class="example-tag" onclick="setTopic('Indian history')">Indian history</span>
+      </div>
+      <div id="errorBox" class="error-box"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: LOADING -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-screen">
+      <div class="spinner"></div>
+      <div class="loading-text">
+        Creating your quiz about<br/>
+        <span class="loading-topic" id="loadingTopic"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="card">
+      <div class="question-meta">
+        <span class="q-count" id="qCount">Question 1 of 5</span>
+        <span class="q-score" id="qScore">Score: 0</span>
+      </div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="next-btn-row">
+        <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: RESULTS -->
+  <div id="screen-results" class="screen">
+    <div class="card results-card">
+      <div class="score-circle">
+        <div class="score-num" id="finalScore">0/5</div>
+        <div class="score-label">SCORE</div>
+      </div>
+      <div class="result-title" id="resultTitle">Well Done!</div>
+      <div class="result-sub" id="resultSub">Keep practicing to improve!</div>
+      <div class="breakdown">
+        <div class="breakdown-item">
+          <div class="breakdown-val c" id="correctCount">0</div>
+          <div class="breakdown-lbl">Correct</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-val w" id="wrongCount">0</div>
+          <div class="breakdown-lbl">Wrong</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-val" id="pctCount">0%</div>
+          <div class="breakdown-lbl">Accuracy</div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn" onclick="retryQuiz()">🔁 Retry Same Topic</button>
+        <button class="btn btn-outline" onclick="newQuiz()">🆕 New Topic</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
