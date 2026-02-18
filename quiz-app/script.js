@@ -11,7 +11,7 @@ let answered = false;    // Has the current question been answered?
 // ===========================
 // 🔑 YOUR OPENROUTER API KEY
 // ===========================
-const OPENROUTER_API_KEY = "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";
+const OPENROUTER_API_KEY = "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";
 
 
 // ===========================
